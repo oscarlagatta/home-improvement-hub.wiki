@@ -19,9 +19,9 @@
 -----------------------------------------------------
 
 1. Home / Landing Page
-Purpose: This is the first page users see and serves to introduce the brand and engage visitors right away.
-Content: Hero banner with key tagline, call-to-action (CTA) buttons (e.g., "Find Services" or "Get Started"), featured services or categories, customer testimonials, and a quick search bar.
-Design: Visual focus on the brand's identity, user-friendly navigation, and possibly dynamic elements like sliders or short introductory videos.
+* Purpose: This is the first page users see and serves to introduce the brand and engage visitors right away.
+* Content: Hero banner with key tagline, call-to-action (CTA) buttons (e.g., "Find Services" or "Get Started"), featured services or categories, customer testimonials, and a quick search bar.
+* Design: Visual focus on the brand's identity, user-friendly navigation, and possibly dynamic elements like sliders or short introductory videos.
 
 2. How It Works Page
 Purpose: Guides users on how to use the service or platform step-by-step.
