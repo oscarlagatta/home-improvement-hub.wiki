@@ -1036,3 +1036,155 @@ nx g @nrwl/react:library state  # Optional
 - **Library Boundaries**: Use library boundaries strictly to prevent feature-specific logic from leaking into other parts of the application, making it easier to maintain and scale the app.
 
 This setup will give you a modular, organized project structure, allowing you to build each feature independently while sharing core logic and UI components. Let me know if you'd like further details on any specific library configuration!
+
+To set up the correct **tags** in each library's `project.json` file for enforcing module boundaries with ESLint, you’ll want to define tags that describe each library’s purpose. This allows you to restrict dependencies between libraries based on their type (e.g., `ui`, `feature`, `data`). Here’s how the `project.json` of each library should look with appropriate tags:
+
+### 1. **UI Library**
+
+The `ui` library should contain all shared UI components and should not depend on any feature-specific libraries.
+
+```json
+{
+  "name": "ui",
+  "root": "libs/ui",
+  "sourceRoot": "libs/ui/src",
+  "projectType": "library",
+  "tags": ["type:ui", "scope:shared"]
+}
+```
+
+### 2. **Feature Libraries (feature-agents, feature-services, feature-bookings, feature-reviews)**
+
+Each feature library should contain components, pages, and hooks specific to a particular feature (e.g., `agents`, `services`, `bookings`, `reviews`). These should depend on the `ui`, `data`, and `models` libraries but not on each other.
+
+Example for **feature-agents**:
+
+```json
+{
+  "name": "feature-agents",
+  "root": "libs/feature-agents",
+  "sourceRoot": "libs/feature-agents/src",
+  "projectType": "library",
+  "tags": ["type:feature", "scope:agents"]
+}
+```
+
+Repeat the same structure for `feature-services`, `feature-bookings`, and `feature-reviews`, changing the `scope` tag to match each feature:
+
+- **feature-services**: `"tags": ["type:feature", "scope:services"]`
+- **feature-bookings**: `"tags": ["type:feature", "scope:bookings"]`
+- **feature-reviews**: `"tags": ["type:feature", "scope:reviews"]`
+
+### 3. **Data Library**
+
+The `data` library will handle all data management (e.g., API calls, data fetching hooks). This library should only depend on the `models` library and be accessible to `feature` libraries.
+
+```json
+{
+  "name": "data",
+  "root": "libs/data",
+  "sourceRoot": "libs/data/src",
+  "projectType": "library",
+  "tags": ["type:data", "scope:shared"]
+}
+```
+
+### 4. **Models Library**
+
+The `models` library should contain TypeScript interfaces and types for shared entities (e.g., `Agent`, `Service`, `Job`, `Review`). This library should be independent of other libraries and accessible to all.
+
+```json
+{
+  "name": "models",
+  "root": "libs/models",
+  "sourceRoot": "libs/models/src",
+  "projectType": "library",
+  "tags": ["type:models", "scope:shared"]
+}
+```
+
+### 5. **Utils Library**
+
+The `utils` library should contain utility functions and helpers that can be shared across the application. It should be independent and accessible by all libraries.
+
+```json
+{
+  "name": "utils",
+  "root": "libs/utils",
+  "sourceRoot": "libs/utils/src",
+  "projectType": "library",
+  "tags": ["type:utils", "scope:shared"]
+}
+```
+
+### 6. **Routing Library**
+
+The `routing` library will handle all route configuration and may include route guards. It should be accessible to feature libraries but not depend on any feature libraries itself.
+
+```json
+{
+  "name": "routing",
+  "root": "libs/routing",
+  "sourceRoot": "libs/routing/src",
+  "projectType": "library",
+  "tags": ["type:routing", "scope:shared"]
+}
+```
+
+### 7. **State Management Library (Optional)**
+
+If you have a state management library, it should handle shared state across the application and be accessible to feature libraries but should not depend on feature-specific libraries.
+
+```json
+{
+  "name": "state",
+  "root": "libs/state",
+  "sourceRoot": "libs/state/src",
+  "projectType": "library",
+  "tags": ["type:state", "scope:shared"]
+}
+```
+
+### ESLint Module Boundaries Configuration
+
+Once the `project.json` files have the correct tags, you can set up **ESLint rules** in your root `eslint.json` to enforce module boundaries. Here’s an example configuration to help enforce the intended boundaries:
+
+```json
+{
+  "overrides": [
+    {
+      "files": ["*.ts", "*.tsx"],
+      "rules": {
+        "@nrwl/nx/enforce-module-boundaries": [
+          "error",
+          {
+            "enforceBuildableLibDependency": true,
+            "allow": [],
+            "depConstraints": [
+              { "sourceTag": "type:ui", "onlyDependOnLibsWithTags": ["type:utils", "type:models", "scope:shared"] },
+              { "sourceTag": "type:feature", "onlyDependOnLibsWithTags": ["type:ui", "type:data", "type:models", "scope:shared"] },
+              { "sourceTag": "type:data", "onlyDependOnLibsWithTags": ["type:models", "scope:shared"] },
+              { "sourceTag": "type:models", "onlyDependOnLibsWithTags": [] },
+              { "sourceTag": "type:utils", "onlyDependOnLibsWithTags": ["scope:shared"] },
+              { "sourceTag": "type:routing", "onlyDependOnLibsWithTags": ["scope:shared", "type:utils", "type:models"] },
+              { "sourceTag": "type:state", "onlyDependOnLibsWithTags": ["type:models", "scope:shared"] }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+### Explanation of `depConstraints`
+
+- **`type:ui`** can depend on `utils`, `models`, and any library with the `scope:shared` tag.
+- **`type:feature`** libraries (e.g., `feature-agents`, `feature-services`) can depend on `ui`, `data`, `models`, and libraries tagged with `scope:shared`.
+- **`type:data`** can only depend on `models` and `scope:shared`.
+- **`type:models`** cannot depend on any other libraries, ensuring it remains independent.
+- **`type:utils`** is independent and accessible to any library tagged with `scope:shared`.
+- **`type:routing`** can depend on `utils`, `models`, and `scope:shared`.
+- **`type:state`** (if needed) can depend only on `models` and `scope:shared`.
+
+This setup will help you enforce strict module boundaries across your project, ensuring modularity and maintainability as it grows. Let me know if you need more customization on any specific constraints!
