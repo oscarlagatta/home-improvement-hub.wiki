@@ -920,3 +920,119 @@ This will create the database schema based on the `AppDbContext` and seed the in
 Once the database is created, you can test your seeded data by querying the tables (e.g., `Agents`, `Services`, etc.) through the API endpoints or using SQL query tools like SQL Server Management Studio (SSMS).
 
 This setup ensures your database is initialized and preloaded with some example data, providing a solid foundation for your API. Let me know if you need further help with queries or additional functionality!
+
+
+To structure your NX workspace for a **home improvement agent hub application**, you can create specific libraries that align with core functionality and help keep the codebase modular and scalable. Here’s a breakdown of suggested libraries and their purposes:
+
+### 1. **UI Library**
+   - **Purpose**: This library will contain all reusable UI components, such as buttons, cards, modals, and other design elements built with TailwindCSS and Shadcn.
+   - **Dependencies**: TailwindCSS, Shadcn UI components.
+   - **Example Components**: Button, Card, Modal, Navbar, Footer.
+   - **Command**:
+     ```bash
+     nx g @nrwl/react:library ui
+     ```
+   - **Usage**: Import components from the UI library to use across different features and pages of the application.
+
+### 2. **Feature Libraries**
+   Each of these feature libraries will focus on a specific section of the application, containing related pages, components, and hooks. This makes it easier to add, remove, or update features without impacting other parts of the app.
+
+   - **Agents**: Manages the agent-related pages and components.
+     - **Purpose**: Handle listing, viewing, and interacting with agents.
+     - **Command**:
+       ```bash
+       nx g @nrwl/react:library feature-agents
+       ```
+
+   - **Services**: Manages the services provided by agents.
+     - **Purpose**: Display available services, their details, and allow filtering or searching.
+     - **Command**:
+       ```bash
+       nx g @nrwl/react:library feature-services
+       ```
+
+   - **Bookings**: Manages job bookings by customers with agents.
+     - **Purpose**: Handle booking workflows, job listings, and job details.
+     - **Command**:
+       ```bash
+       nx g @nrwl/react:library feature-bookings
+       ```
+
+   - **Reviews**: Manages reviews of services provided by agents.
+     - **Purpose**: Handle creating, viewing, and managing reviews.
+     - **Command**:
+       ```bash
+       nx g @nrwl/react:library feature-reviews
+       ```
+
+### 3. **Data Library**
+   - **Purpose**: Centralize all data management logic, API requests, and Tanstack Query hooks. This library will act as the single source of truth for all API calls and data-fetching hooks.
+   - **Dependencies**: Axios, Tanstack Query.
+   - **Example Hooks**: `useAgents`, `useBookings`, `useServices`, `useReviews`.
+   - **Command**:
+     ```bash
+     nx g @nrwl/react:library data
+     ```
+
+   In this library, create custom hooks (e.g., `useAgents`, `useServices`) to fetch data from the backend API. This keeps the data-fetching logic isolated and reusable.
+
+### 4. **Models Library**
+   - **Purpose**: Define TypeScript interfaces and types for the application's core entities, such as `Agent`, `Service`, `Customer`, `Job`, and `Review`.
+   - **Example Models**: Agent, Service, Customer, Job, Review.
+   - **Command**:
+     ```bash
+     nx g @nrwl/js:library models
+     ```
+
+   This library can be used across both the frontend and backend to ensure type consistency for shared entities.
+
+### 5. **Utils Library**
+   - **Purpose**: Provide utility functions and helpers for tasks like formatting dates, calculating ratings, or other common logic that doesn’t fit into a specific feature.
+   - **Example Utilities**: `formatDate`, `calculateAverageRating`, `getStatusColor`.
+   - **Command**:
+     ```bash
+     nx g @nrwl/js:library utils
+     ```
+
+### 6. **Routing Library**
+   - **Purpose**: Define all route configuration in one place, allowing for centralized route management. This can include route guards, layouts, and lazy-loaded route modules.
+   - **Dependencies**: React Router.
+   - **Command**:
+     ```bash
+     nx g @nrwl/react:library routing
+     ```
+
+   - **Example**:
+     Configure routing for different features and pages in this library. This helps keep your main app component clean and organized.
+
+### 7. **State Management Library (Optional)**
+   - **Purpose**: If your app requires shared state management beyond what Tanstack Query handles (e.g., global user state, theme settings), consider adding a state management library using a library like Zustand or Jotai.
+   - **Dependencies**: Zustand or Jotai (if needed).
+   - **Command**:
+     ```bash
+     nx g @nrwl/react:library state
+     ```
+
+### Summary of Commands
+
+To create all these libraries, use the following commands in your NX workspace:
+
+```bash
+nx g @nrwl/react:library ui
+nx g @nrwl/react:library feature-agents
+nx g @nrwl/react:library feature-services
+nx g @nrwl/react:library feature-bookings
+nx g @nrwl/react:library feature-reviews
+nx g @nrwl/react:library data
+nx g @nrwl/js:library models
+nx g @nrwl/js:library utils
+nx g @nrwl/react:library routing
+nx g @nrwl/react:library state  # Optional
+```
+
+### Additional Tips
+
+- **Dependency Sharing**: Some of these libraries may require dependencies, so make sure to install shared libraries (like Axios, Tanstack Query, React Router, TailwindCSS, etc.) in the root of the NX workspace to avoid redundancy.
+- **Library Boundaries**: Use library boundaries strictly to prevent feature-specific logic from leaking into other parts of the application, making it easier to maintain and scale the app.
+
+This setup will give you a modular, organized project structure, allowing you to build each feature independently while sharing core logic and UI components. Let me know if you'd like further details on any specific library configuration!
