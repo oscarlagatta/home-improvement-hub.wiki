@@ -1188,3 +1188,6 @@ Once the `project.json` files have the correct tags, you can set up **ESLint rul
 - **`type:state`** (if needed) can depend only on `models` and `scope:shared`.
 
 This setup will help you enforce strict module boundaries across your project, ensuring modularity and maintainability as it grows. Let me know if you need more customization on any specific constraints!
+
+![HomeImprovementsERD](https://github.com/user-attachments/assets/943071b6-b3f9-40e8-b669-322d99361db5)
+
