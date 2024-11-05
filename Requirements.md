@@ -431,3 +431,127 @@ Here is a set of requirements for the customer-facing features of the landscapin
 ---
 
 This set of requirements should provide a seamless and user-friendly experience for customers looking to contact landscaping agents through the platform, while ensuring that agents receive and manage leads efficiently. 
+
+Integrating the customer-facing contact features into the back-office application involves creating seamless data flows and management tools that allow admins to monitor, support, and, if necessary, intervene in the interactions between customers and agents. Here’s how this integration can be structured:
+
+---
+
+### 1. **Lead Management Integration**
+
+   - **Lead Tracking and Assignment**
+     - When a customer submits a contact request, it’s recorded in the `Leads` table in the back-office database.
+     - The back-office application should provide a **Lead Management Page** where admins can:
+       - View incoming leads, filter them by status (e.g., `Pending`, `In Progress`, `Closed`), and sort them by date, agent, or customer.
+       - Assign leads manually to agents or reassign leads if an agent is unresponsive or if the lead quality is high.
+
+   - **Lead Quality Control**
+     - Admins can review the lead’s project description, budget, and timeline to ensure that it meets the platform’s quality standards.
+     - The admin may flag or prioritize leads that need extra attention, ensuring agents receive high-quality, relevant inquiries.
+     - In cases where the customer’s requirements are unclear, admins can send follow-up questions through the platform to clarify the lead.
+
+   - **Lead Status Updates**
+     - As agents respond to or close leads, the lead status updates automatically in the back-office application.
+     - Admins can manually update lead statuses if needed, such as marking a lead as `Closed` if the project was completed.
+
+### 2. **Agent and Customer Communication Oversight**
+
+   - **Communication Log and Moderation**
+     - If a messaging system is implemented, the back-office should provide a **Communication Log** for each lead, allowing admins to view the conversation history between customers and agents.
+     - Admins can moderate messages, review communication quality, and intervene if necessary, especially if issues arise (e.g., disputes, unprofessional behavior).
+     - If a customer or agent reports an inappropriate message, the admin can investigate and take appropriate action, such as sending a warning or temporarily suspending the agent.
+
+   - **Direct Admin-to-Customer or Admin-to-Agent Communication**
+     - Admins should have the ability to directly contact customers or agents from the back-office if needed, such as to clarify a lead, provide additional guidance, or resolve a dispute.
+     - This communication should be logged in the system to maintain a clear record of all interactions.
+
+### 3. **Review and Feedback Moderation**
+
+   - **Review Management and Approval**
+     - When a customer submits a review for a completed job, it appears on the **Review Management Page** in the back-office application.
+     - Admins can review and moderate feedback to ensure it meets community standards, removing any inappropriate comments or reviews that violate platform policies.
+     - Admins should be able to contact both the customer and agent if there are any issues with the review, such as requesting clarification or following up on a complaint.
+
+   - **Review Analytics**
+     - The back-office application should aggregate review data, allowing admins to monitor agent performance across metrics like **average rating**, **response time**, and **customer satisfaction**.
+     - Admins can identify trends, such as frequently low-rated agents, and take steps to support or train these agents.
+
+### 4. **Notification Management**
+
+   - **Automated Notifications**
+     - The back-office should allow admins to configure and customize notifications for various interactions:
+       - **New Lead Notifications**: Notify agents immediately when a new contact request is submitted.
+       - **Response Time Reminders**: Remind agents to respond to leads if no action is taken within a specified timeframe.
+       - **Review Invitations**: Automatically prompt customers to leave reviews upon job completion.
+
+   - **Notification Log**
+     - Admins can view a log of all notifications sent to agents and customers to track communication consistency and identify any issues with delivery or response.
+
+### 5. **Reporting and Analytics for Lead and Interaction Metrics**
+
+   - **Lead Conversion Tracking**
+     - The back-office should have a **Lead Conversion Report** showing metrics such as:
+       - Total leads received by each agent.
+       - Percentage of leads converted into projects.
+       - Average response time for each agent.
+     - This helps admins assess agent performance, identify high-value leads, and adjust lead assignment strategies.
+
+   - **Customer Interaction Analytics**
+     - Track metrics such as average time to first agent response, most common contact reasons, and conversion rates by service type (e.g., `Lawn Care`, `Garden Design`).
+     - Generate insights on customer satisfaction trends based on review data and response times, which can inform agent training or platform improvements.
+
+### 6. **Subscription and Access Control**
+
+   - **Lead Caps by Subscription Tier**
+     - The back-office application should enforce lead caps based on each agent’s subscription tier, ensuring that agents don’t exceed their monthly lead allocation.
+     - When an agent reaches their lead cap, admins can either offer a subscription upgrade or hold any new contact requests until the cap resets or the agent upgrades.
+
+   - **Service Access by Tier**
+     - Ensure that agents receive appropriate access to features based on their subscription level (e.g., contact priority, lead quality filtering, communication tools).
+     - Admins should be able to adjust access dynamically through the back-office if an agent upgrades, downgrades, or requires special handling.
+
+### 7. **Agent Profile and Service Management**
+
+   - **Profile Completeness Tracking**
+     - Allow admins to monitor agent profiles and track the completeness of required information, ensuring agents provide full and accurate details for customers.
+     - Profiles should be flagged for admin review if information is missing or if recent reviews indicate potential quality issues.
+
+   - **Featured Agents and Services**
+     - Admins can mark high-performing agents or popular services as “Featured,” ensuring they receive priority placement in customer-facing searches.
+     - The back-office application should offer a **Featured Management Page** where admins can manage featured listings and track their impact on customer engagement.
+
+### 8. **Customer Dashboard Data Sync**
+
+   - **Lead Status Syncing**
+     - Ensure the customer’s dashboard displays real-time updates based on changes in the lead’s status (e.g., `Agent Responded`, `Closed`). This syncing should be automated to keep the customer informed without manual intervention.
+
+   - **Communication and Response Logging**
+     - Log all communications and responses between agents and customers so they’re accessible in both the agent’s dashboard and the customer’s dashboard.
+     - Admins can monitor these logs from the back-office to ensure that both parties maintain a professional and timely communication flow.
+
+---
+
+### Integration Workflow Example
+
+Here’s a high-level workflow showing how the customer-facing contact process integrates with the back-office app:
+
+1. **Lead Submission and Capture**
+   - The customer submits a contact request through the agent’s profile page.
+   - This request is stored as a new **lead** in the `Leads` table, accessible to admins via the **Lead Management Page** in the back-office.
+
+2. **Agent Notification and Response Tracking**
+   - The lead system sends a notification to the agent.
+   - The agent’s response (or lack of response) is tracked in the back-office, updating the **Lead Status** and notifying the customer through their dashboard if a response is received.
+
+3. **Admin Review and Intervention (If Needed)**
+   - If the agent does not respond within a specified timeframe, the admin can review the lead and reassign it to another agent or follow up with the original agent to prompt action.
+
+4. **Review Submission and Moderation**
+   - After the project is completed, the customer submits a review, which is logged in the back-office.
+   - Admins can moderate the review and respond to any feedback issues if needed.
+
+5. **Reporting and Insights**
+   - The back-office generates reports on agent responsiveness, lead conversions, and review scores, providing insights for potential feature improvements or agent support.
+
+---
+
+By connecting the customer-facing lead submission and communication features with the back-office functionalities, this integration provides end-to-end visibility and control over agent interactions, ensuring high service quality and streamlined processes.
