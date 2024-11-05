@@ -1,4 +1,4 @@
-# **Client Facing pages **
+# Client Facing pages
 
 * Home / Landing page
 * How it works
