@@ -277,4 +277,157 @@ Here's an example workflow for managing a landscaping hub with subscription tier
 
 ---
 
-This workflow demonstrates a seamless process for onboarding and managing agents, assigning leads, tracking job performance, and using analytics to optimize the platform’s landscaping services. Let me know if you'd like additional details on any specific step or functionality!
+This workflow demonstrates a seamless process for onboarding and managing agents, assigning leads, tracking job performance, and using analytics to optimize the platform’s landscaping services. 
+
+Here is a set of requirements for the customer-facing features of the landscaping hub platform, focusing on how customers can contact agents. These requirements cover the contact flow, user experience, and any necessary backend functionality to ensure a smooth communication process between customers and agents.
+
+---
+
+### **Customer-Facing Requirements for Contacting Agents**
+
+#### **1. Agent Discovery and Search**
+
+   - **1.1. Agent Directory Page**
+     - Provide a directory where customers can browse and search for agents. The directory should support filtering by location, service type (e.g., `Lawn Care`, `Patio Installation`), project size, and agent rating.
+
+   - **1.2. Agent Profile Preview**
+     - Display a brief preview of each agent’s profile in the directory, showing basic information such as name, rating, and primary services.
+
+   - **1.3. Search and Filter Options**
+     - Enable customers to filter agents based on criteria such as `Service Category`, `Project Size`, `Location`, and `Agent Rating`.
+     - Provide a **keyword search** option to find specific skills or specialties (e.g., “garden design” or “tree pruning”).
+
+#### **2. Agent Profile Page**
+
+   - **2.1. Detailed Agent Information**
+     - Provide a comprehensive profile page for each agent, displaying:
+       - **Biography and Background**: A description of the agent’s experience, skills, and certifications.
+       - **Services Offered**: List of services with brief descriptions, price ranges, and estimated timelines.
+       - **Portfolio**: Images or descriptions of completed projects categorized by project type or size.
+       - **Reviews**: Display recent client reviews with ratings and comments.
+
+   - **2.2. Contact Agent Button**
+     - Place a prominent **Contact Agent** button on the agent’s profile page, allowing customers to initiate communication with the agent.
+
+#### **3. Contact Form**
+
+   - **3.1. Contact Form Fields**
+     - The contact form should collect necessary information for agents to assess the customer’s needs. Fields include:
+       - **Customer Name**: The full name of the customer.
+       - **Email**: Contact email for follow-up.
+       - **Phone Number**: Optional phone number field.
+       - **Project Location**: Address or general location of the intended project.
+       - **Project Type**: Dropdown list of services or projects (e.g., `Lawn Care`, `Garden Design`).
+       - **Project Size**: Dropdown list with options like `Small`, `Medium`, `Large`, and `Commercial`.
+       - **Project Description**: Text area for the customer to describe their needs in detail.
+       - **Budget Range**: Dropdown or text input to provide an estimated budget.
+       - **Timeline**: Expected start date or completion time for the project.
+
+   - **3.2. File Upload (Optional)**
+     - Allow customers to upload relevant files or images (e.g., photos of their current garden) to help agents better understand the project requirements.
+
+#### **4. Contact Submission and Notification**
+
+   - **4.1. Contact Request Submission**
+     - When the form is submitted, the contact request should be saved to the backend as a **new lead** associated with the selected agent.
+
+   - **4.2. Agent Notification**
+     - Notify the agent of a new contact request through their preferred method (email, SMS, or platform notification), including key details such as the project type, customer name, and a summary of the request.
+
+   - **4.3. Confirmation for Customer**
+     - After form submission, display a confirmation message to the customer, indicating that the agent has received their request and will respond within a specified timeframe.
+
+#### **5. Customer Dashboard (for Registered Users)**
+
+   - **5.1. Contact History**
+     - If the customer has registered, provide a **dashboard** where they can view their contact history with agents. Each contact entry should display:
+       - Agent name and profile link
+       - Summary of the project inquiry
+       - Status of the inquiry (e.g., `Pending`, `Agent Responded`, `Closed`)
+
+   - **5.2. Response Notifications**
+     - Notify the customer via email or platform notification when an agent responds to their inquiry.
+
+   - **5.3. Ongoing Communication and Chat (Optional)**
+     - If desired, implement a secure messaging or chat system where customers and agents can communicate directly about the project details.
+     - Messages should be logged in the customer dashboard for easy reference.
+
+#### **6. Customer Reviews**
+
+   - **6.1. Post-Project Review Invitation**
+     - Upon project completion, automatically invite the customer to leave a review for the agent, covering factors like service quality, professionalism, and timeliness.
+
+   - **6.2. Review Submission**
+     - Provide a simple review form where the customer can leave a rating (e.g., 1-5 stars) and optional comments.
+
+   - **6.3. Public Display of Reviews**
+     - Once submitted, the review should be displayed publicly on the agent’s profile page. Admins should have the ability to moderate or remove inappropriate reviews.
+
+#### **7. User Experience and UI Design**
+
+   - **7.1. Responsive Design**
+     - Ensure that the contact and search pages are mobile-friendly, allowing customers to easily find and contact agents from any device.
+
+   - **7.2. Intuitive Navigation**
+     - Make navigation intuitive by providing clear links to `Find an Agent`, `Contact an Agent`, and `Customer Dashboard` if applicable.
+  
+   - **7.3. Confirmation and Feedback Messages**
+     - Display clear feedback messages after actions, such as confirmation after form submission or notifications of new responses.
+
+---
+
+### Backend and Database Requirements
+
+1. **Lead Management System**
+   - Create a `Leads` table to store contact requests, with fields such as:
+     - `leadId`: Unique identifier for each lead.
+     - `customerId`: Link to the customer who submitted the request.
+     - `agentId`: Link to the agent being contacted.
+     - `projectDetails`: JSON object or structured data storing project type, size, description, etc.
+     - `status`: Status of the lead (`Pending`, `Agent Responded`, `Closed`).
+     - `createdDate` and `updatedDate`: Timestamps for tracking lead lifecycle.
+
+2. **Notification Service**
+   - Implement a notification service that triggers alerts for new contact requests and responses. Notifications could be via:
+     - **Email**: Send an email to the agent with contact request details.
+     - **Platform Notifications**: Show notifications on the agent dashboard for quick access.
+
+3. **Messaging System (Optional)**
+   - If implementing direct messaging, create a `Messages` table with fields for:
+     - `messageId`: Unique identifier for each message.
+     - `leadId`: Link to the associated lead.
+     - `senderId` and `receiverId`: Identifiers for the sender and receiver (either agent or customer).
+     - `messageContent`: The message text.
+     - `timestamp`: Time the message was sent.
+
+4. **Customer Dashboard Management**
+   - Enable the dashboard to pull customer-specific data, such as:
+     - Contact history from the `Leads` table
+     - Notifications of agent responses from the notification service
+     - Review status and submission options post-project completion
+
+5. **Review Management System**
+   - Create a `Reviews` table with fields such as:
+     - `reviewId`: Unique identifier for each review.
+     - `agentId`: Link to the agent receiving the review.
+     - `customerId`: Link to the customer leaving the review.
+     - `rating`: Numeric rating (1-5).
+     - `comments`: Customer feedback.
+     - `reviewDate`: Date the review was submitted.
+   - Enable backend logic to associate reviews with completed jobs and display them on agent profiles.
+
+---
+
+### Example Routing Structure for Customer-Facing Pages
+
+```javascript
+<Route path="/agents" element={<AgentDirectory />} />
+<Route path="/agents/:agentId" element={<AgentProfile />} />
+<Route path="/contact/:agentId" element={<ContactAgentForm />} />
+<Route path="/dashboard" element={<CustomerDashboard />} />
+<Route path="/review/:jobId" element={<ReviewForm />} />
+```
+
+---
+
+This set of requirements should provide a seamless and user-friendly experience for customers looking to contact landscaping agents through the platform, while ensuring that agents receive and manage leads efficiently. 
