@@ -555,3 +555,149 @@ Here’s a high-level workflow showing how the customer-facing contact process i
 ---
 
 By connecting the customer-facing lead submission and communication features with the back-office functionalities, this integration provides end-to-end visibility and control over agent interactions, ensuring high service quality and streamlined processes.
+
+Here is a step-by-step workflow illustrating how the customer-facing contact process integrates with the back-office application. This workflow highlights each step from the customer’s contact request to the lead management and follow-up actions handled by the admin and agent.
+
+---
+
+### **Workflow: Customer Contact Request to Agent Interaction and Admin Oversight**
+
+---
+
+#### **Step 1: Customer Browses and Selects an Agent**
+
+1. **Customer Navigates to Agent Directory**
+   - The customer visits the platform’s agent directory and uses filters (e.g., location, service type) to find a suitable agent for their project.
+
+2. **Customer Reviews Agent Profile**
+   - The customer clicks on an agent’s profile to view detailed information, including:
+     - Services offered
+     - Pricing information
+     - Portfolio images of past projects
+     - Ratings and reviews
+
+3. **Customer Initiates Contact**
+   - The customer clicks the **Contact Agent** button, leading them to a contact form.
+
+---
+
+#### **Step 2: Customer Submits Contact Form**
+
+1. **Customer Fills Out Contact Form**
+   - The customer provides details like:
+     - Name and contact information
+     - Project location, type, size, and budget range
+     - Desired project timeline
+     - Additional project description or specific requirements
+
+2. **Optional File Upload**
+   - If available, the customer uploads relevant images or files (e.g., photos of the area to be landscaped).
+
+3. **Form Submission**
+   - The contact form data is submitted, creating a new **lead** entry in the database.
+   - The lead status is set to **Pending** and linked to the selected agent.
+
+4. **Customer Receives Confirmation**
+   - The customer receives a confirmation message, notifying them that the agent will respond soon.
+
+---
+
+#### **Step 3: Lead Management in the Back-Office**
+
+1. **Lead Entry Creation**
+   - The new lead entry is automatically created in the back-office, with fields such as:
+     - `Lead ID`, `Customer ID`, `Agent ID`
+     - Project details (type, description, location, size)
+     - Status (initially set to `Pending`)
+
+2. **Admin Lead Review (If Required)**
+   - Admins access the **Lead Management Page** to review the new lead.
+   - If the lead needs further qualification, the admin can contact the customer for more details.
+
+3. **Agent Notification**
+   - The platform sends a **New Lead Notification** to the agent via email or app notification, including a summary of the project details.
+
+---
+
+#### **Step 4: Agent Responds to Lead**
+
+1. **Agent Reviews Lead Details**
+   - The agent logs into their dashboard to review the new lead’s details, including project type, budget, and timeline.
+
+2. **Agent Accepts or Declines Lead**
+   - If interested, the agent accepts the lead and responds with an initial message to the customer through the platform.
+   - If the agent declines (e.g., if they’re at capacity or not suited for the project), the lead status is updated to **Declined**.
+
+3. **Admin Monitoring (If Applicable)**
+   - If the agent does not respond within a specified timeframe, the admin is notified and may prompt the agent or reassign the lead to another agent.
+   - The lead’s status is updated accordingly (`Accepted`, `Declined`, or `Reassigned`).
+
+---
+
+#### **Step 5: Customer-Agent Interaction and Project Setup**
+
+1. **Message Exchange**
+   - If the platform includes messaging functionality, the agent and customer can communicate directly through the platform, discussing project details, timelines, and pricing.
+
+2. **Project Agreement**
+   - The agent and customer agree on the project terms and timeline. The agent updates the lead’s status to **In Progress** if the project is confirmed.
+
+3. **Admin Oversight and Logs**
+   - All interactions are logged in the back-office, where admins can review the communication history if any issues arise.
+
+---
+
+#### **Step 6: Project Completion and Review Submission**
+
+1. **Agent Marks Project as Completed**
+   - Upon project completion, the agent updates the lead status to **Completed** in their dashboard.
+   - This status change syncs with the back-office for admin reference.
+
+2. **Customer Review Prompt**
+   - The customer receives an automated prompt to submit a review, including a star rating and optional comments.
+
+3. **Customer Submits Review**
+   - The customer submits a review, which is displayed on the agent’s profile page after admin review.
+
+---
+
+#### **Step 7: Admin Review Moderation and Analytics**
+
+1. **Admin Moderates Review**
+   - In the **Review Management Page**, the admin reviews customer feedback for compliance with platform guidelines.
+   - If the review is appropriate, it is approved and published on the agent’s profile. Otherwise, it may be flagged for follow-up or removed.
+
+2. **Lead Conversion and Agent Performance Tracking**
+   - Admins track the lead conversion rates and review scores via the **Analytics Dashboard**, analyzing metrics like:
+     - Conversion rate (leads converted to jobs)
+     - Average response time for agents
+     - Customer satisfaction based on review scores
+
+---
+
+### **Workflow Summary Diagram**
+
+**Customer → Contact Agent → Lead Submission → Admin Review → Agent Notification → Agent Accepts/Declines Lead → Customer-Agent Interaction → Project Completion → Customer Review → Admin Moderation → Performance Tracking**
+
+---
+
+### **Example User Stories to Illustrate the Workflow**
+
+1. **As a Customer,** I want to contact an agent by filling out a project form so that I can get a quote and discuss my landscaping needs.
+2. **As an Admin,** I want to review new leads and assign them to available agents so that customers receive timely responses.
+3. **As an Agent,** I want to receive notifications for new leads and communicate with customers directly, allowing me to manage my project pipeline.
+4. **As a Customer,** I want to leave a review after project completion to help other users make informed decisions.
+5. **As an Admin,** I want to track agent performance and customer satisfaction through analytics to ensure high service quality on the platform.
+
+---
+
+### **System Notifications and Status Updates**
+
+- **New Lead Notification** (To Agent): When a customer submits a contact request.
+- **Response Reminder Notification** (To Agent): If a lead remains unanswered after a specified timeframe.
+- **Review Prompt Notification** (To Customer): Sent upon project completion.
+- **Admin Alerts**: Notify admins if any leads remain in an unresponsive state or if flagged reviews require attention.
+
+---
+
+This workflow integrates both customer and admin actions, ensuring efficient lead management, clear communication, and data syncing for performance tracking. It allows for streamlined customer-agent interactions with oversight and quality control from the back-office. 
