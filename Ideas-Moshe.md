@@ -1,4 +1,4 @@
-Certainly! I'd be happy to help you design a set of **NX React feature libraries** and set up the routing for your **User Management Page**. This page will serve as an interface for viewing and editing agent profiles, updating subscription statuses, and managing account suspensions or deletions.
+**NX React feature libraries** and set up the routing for your **User Management Page**. This page will serve as an interface for viewing and editing agent profiles, updating subscription statuses, and managing account suspensions or deletions.
 
 Organizing your application into feature libraries within an NX workspace promotes modularity, reusability, and maintainability. Here's how you can structure your libraries and routing:
 
